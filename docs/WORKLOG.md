@@ -897,3 +897,11 @@
 - **[VERIFY]** node ۱۹۲، pytest ۱۱+۶۹، vitest ۲۳۳، build سبز؛ ۸ نما در Chromium بی‌خطای کنسول؛ production: health/SPA ۲۰۰، مسیرهای محافظت‌شده ۴۰۱، live = main = `6b330fb`.
 - **[BLOCKED]** برگه‌ها تا هم‌خوان‌شدنِ رمز (کارِ مالک).
 > **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-11-30 · تست‌ها، build، Chromium محلی، GETهای production و deploys.py اجرا شد
+
+## 2026-12-03 — ناظرِ خودکار: دورِ کامل بی‌تغییرِ کد؛ ورودِ ناظر چهارمین بار رد شد
+- **[FINDING]** (P1، تکرار) `whoami` با رمزِ محیطِ روتین ⇒ ۴۰۱ «رمزِ ناظر نادرست است» (چهارمین دورِ پیاپی از 2026-11-23). کارتابل دیده نشد (نه خالی). OPEN_ITEMS ۱۰ و HANDBOOK §۹ ردیفِ ۹ به‌روز.
+- **[DECISION]** همان تصمیمِ 2026-11-12: رمز از Render API خوانده نشد (دستورِ صریحِ پرامپتِ روتین)، `client.py` دست نخورد، فقط یک تلاشِ ورود. ردشده‌ها: (الف) مسیرِ Render API — خلافِ دستور؛
+  (ب) تلاشِ مکرر — خطرِ rate limit؛ (ج) `prod_check` — خودش ورود می‌کند، به‌جایش GETهای ناشناس دستی.
+- **[VERIFY]** node ۱۹۲، pytest ۱۱+۶۹، vitest ۲۳۳، build سبز؛ ۸ نما در Chromium بی‌خطای کنسول؛ production: health/SPA ۲۰۰، مسیرهای محافظت‌شده ۴۰۱، live = main = `9b0e4f5`.
+- **[BLOCKED]** برگه‌ها تا هم‌خوان‌شدنِ رمز (کارِ مالک).
+> **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-03 · تست‌ها، build، Chromium محلی، GETهای production و deploys.py اجرا شد
