@@ -101,7 +101,7 @@ function geometryOf(body) {
   return json.length > 8000 ? null : JSON.parse(json);
 }
 
-/** Browser snapshot sent with a sheet (url, viewport, UA, last console errors…) — plain bounded JSON. */
+/** Browser snapshot sent with a sheet (url, viewport, UA, last console errors, last failed requests…) — plain bounded JSON. */
 export function envOf(body) {
   const e = body?.env;
   if (!e || typeof e !== 'object' || Array.isArray(e)) return null;

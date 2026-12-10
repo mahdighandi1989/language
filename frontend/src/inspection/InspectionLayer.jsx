@@ -9,7 +9,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { captureGeometry, coveredText, rectFromPoints, resolveRect, buildSelector } from './geometry.js';
 import { takeFocus } from './focus.js';
-import { captureEnv, captureViewportShot, describeConsole, describeGeometry } from './capture.js';
+import { captureEnv, captureViewportShot, describeConsole, describeGeometry, describeNetwork } from './capture.js';
 
 export const TONE_COLOR = {
   open: '#f97316', pending: '#f59e0b', stale: '#f97316',
@@ -54,6 +54,9 @@ function SheetForm({ isOwner, draft, autoShot, shotPending, onCancel, onSubmit, 
               {describeConsole(draft.env).length === 0
                 ? <div className="flex gap-2" data-testid="inspection-console-empty"><dt className="font-medium shrink-0">کنسول:</dt><dd>خطا/هشداری ثبت نشده</dd></div>
                 : describeConsole(draft.env).map(([k, v]) => <div key={k} className="flex gap-2 text-red-700" data-testid="inspection-console"><dt className="font-medium shrink-0">{k}:</dt><dd className="break-all" dir="ltr">{v}</dd></div>)}
+              {describeNetwork(draft.env).length === 0
+                ? <div className="flex gap-2" data-testid="inspection-network-empty"><dt className="font-medium shrink-0">شبکه:</dt><dd>درخواستِ ناموفقی ثبت نشده</dd></div>
+                : describeNetwork(draft.env).map(([k, v]) => <div key={k} className="flex gap-2 text-amber-700" data-testid="inspection-network"><dt className="font-medium shrink-0">{k}:</dt><dd className="break-all" dir="ltr">{v}</dd></div>)}
             </dl>
           </details>
         )}

@@ -7,6 +7,7 @@
 // InspectionLayer.jsx (form preview + submit), backend stores `shot` and `env`.
 
 import { recentConsole } from './consoleTap.js';
+import { recentNetwork } from './networkTap.js';
 
 const MAX_DATA_URL = 5 * 1024 * 1024; // server cap is 6MB of decoded bytes
 
@@ -24,6 +25,7 @@ export function captureEnv(win = window) {
     theme: win.document?.documentElement?.classList?.contains('dark') ? 'dark' : 'light',
     capturedAt: new Date().toISOString(),
     console: recentConsole(),
+    network: recentNetwork(),
   };
 }
 
@@ -45,6 +47,15 @@ export function describeGeometry(g) {
 export function describeConsole(env) {
   const list = Array.isArray(env?.console) ? env.console : [];
   return list.map((e, i) => [`کنسول ${i + 1} (${e.level})`, String(e.text || '')]);
+}
+
+/** Rows for the recorded failed network requests (env.network). */
+export function describeNetwork(env) {
+  const list = Array.isArray(env?.network) ? env.network : [];
+  return list.map((e, i) => [
+    `شبکه ${i + 1}`,
+    `${e.method || 'GET'} ${e.url || ''} → ${e.status ? e.status : `خطا${e.error ? `: ${e.error}` : ''}`}${Number.isFinite(e.ms) ? ` · ${e.ms}ms` : ''}`,
+  ]);
 }
 
 /**

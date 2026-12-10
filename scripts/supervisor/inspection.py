@@ -110,6 +110,9 @@ def render_sheet(s: dict) -> str:
         out.append(f"- محیطِ مرورگر: {e.get('url')} · پنجره {e.get('viewport')} · صفحه {e.get('screen')} · dpr {e.get('dpr')} · تم {e.get('theme')} · {e.get('userAgent')}")
         for c in (e.get("console") or [])[:8]:
             out.append(f"- کنسول ({c.get('level')}): `{str(c.get('text', ''))[:200]}`")
+        for r in (e.get("network") or [])[:8]:
+            st = r.get("status") or f"خطا {str(r.get('error') or '')[:120]}"
+            out.append(f"- شبکهٔ ناموفق: `{r.get('method')} {str(r.get('url', ''))[:160]}` → {st} · {r.get('ms')}ms")
     if s.get("domPath"):
         out.append(f"- عنصر: `{s['domPath']}`")
     if s.get("coveredText"):

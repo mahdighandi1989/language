@@ -4,6 +4,7 @@ import App from './components/App.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import { installGlobalErrorTracking } from './inspectorBridge.js'
 import { installConsoleTap } from './inspection/consoleTap.js'
+import { installNetworkTap } from './inspection/networkTap.js'
 import { installSingleMedia } from './utils/singleMedia.js'
 import './index.css'
 
@@ -12,6 +13,8 @@ import './index.css'
 installGlobalErrorTracking()
 // Remember the last console errors/warnings so a «نظارت» sheet can carry them.
 installConsoleTap()
+// …and the last failed network requests (method + path + status only).
+installNetworkTap()
 // Only one audio/video plays at a time anywhere in the app.
 installSingleMedia()
 

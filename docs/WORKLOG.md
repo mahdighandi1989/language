@@ -913,3 +913,16 @@
 - **[VERIFY]** node ۱۹۲، pytest ۱۱+۶۹، vitest ۲۳۳، build سبز؛ ۸ نما در Chromium بی‌خطای کنسول؛ production: health/SPA ۲۰۰، مسیرهای محافظت‌شده ۴۰۱، live = main = `a038b85`.
 - **[BLOCKED]** برگه‌ها تا هم‌خوان‌شدنِ رمز (کارِ مالک).
 > **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-07 · تست‌ها، build، Chromium محلی، GETهای production و deploys.py اجرا شد
+
+## 2026-12-10 — ناظرِ خودکار: ورودِ ناظر دوباره کار کرد؛ برگهٔ ۳ ادامه — ثبتِ درخواست‌های شبکهٔ ناموفق
+- **[FINDING]** `whoami` پس از پنج دورِ ۴۰۱ موفق شد (store=firestore، durable) ⇒ OPEN_ITEMS ۱۰ بسته. `file`: ۰ برگه؛ `urgent`: خالی؛ `pull`: ۱ برگه (۳، `answered`/`partial` از 2026-11-19، بی‌یادداشتِ تازهٔ مالک، بی‌پیوست).
+- **[CHANGE]** برگهٔ ۳ («خیلی چیزا»ی ابزارهای الگو): `frontend/src/inspection/networkTap.js` (تازه) — `fetch` را فقط-مشاهده می‌پوشاند و ۸ درخواستِ
+  **ناموفقِ** آخر (وضعیت ≥۴۰۰ یا خطای شبکه؛ لغو‌شده‌ها نه) را با روش، مسیرِ بی‌query/hash (برای این‌که توکن در query لو نرود)، وضعیت/پیامِ خطا و مدت نگه می‌دارد؛
+  `capture.js` ⇒ `env.network` + `describeNetwork()`؛ نصب در `main.jsx`؛ فرم (`InspectionLayer.jsx`، سطرهای کهربایی «شبکه N» یا «درخواستِ ناموفقی ثبت نشده»)،
+  کارتابل (`InspectionBoard.jsx`) و `scripts/supervisor/inspection.py pull` نشانش می‌دهند. تست: `networkTap.test.js` (۵ تست، از جمله «SECRET ِ query ذخیره نمی‌شود» و سقفِ ۸۰۰۰ ِ env با کنسول+شبکهٔ پر).
+- **[DECISION]** از سه گزینه‌ای که دورِ قبل به مالک پیشنهاد شد (ضبطِ ویدیو، درخواست‌های شبکه، کشیدن روی عکس) «شبکه» انتخاب شد: کوچک‌ترین و برگشت‌پذیرترین، هم‌الگوی
+  `consoleTap`، بی‌وابستگیِ تازه، و علتِ رایج‌ترینِ «صفحه خالی است» (۴۰۱/۵۰۰) را نشان می‌دهد. ردشده‌ها: (الف) ضبطِ ویدیو — حجم و حریمِ خصوصی، نیازِ مجوزِ مرورگر؛
+  (ب) حاشیه‌نویسی روی عکس — UI ِ بزرگ، بدونِ تأییدِ مالک زود است؛ (ج) پوششِ XHR (Firestore از WebChannel/XHR استفاده می‌کند) — پرسروصدا و پرخطرتر، فعلاً فقط `fetch`.
+- **[VERIFY]** node ۱۹۲، pytest ۱۱+۶۹، vitest ۲۳۸ (۲۳۳+۵)، build سبز. فرم در Chromium (هارنسِ موقتِ vite، پاک شد) با یک `GET /api/inspection/items?token=SECRET` واقعی ⇒
+  سطرِ «شبکه 1: GET /api/inspection/items → 401 · 8ms»، `SECRET` در صفحه نیست، بی‌خطای صفحه. production: `prod_check` بی‌یافته (ورودِ ناظر ۲۰۰، ذخیره‌ساز ماندگار)، `deploys.py` کدِ ۰، live = main = `21ad355` پیش از این ارسال.
+> **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-10 · تست‌ها، build، Chromium (هارنس)، prod_check و deploys.py اجرا شد
