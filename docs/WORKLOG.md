@@ -926,3 +926,13 @@
 - **[VERIFY]** node ۱۹۲، pytest ۱۱+۶۹، vitest ۲۳۸ (۲۳۳+۵)، build سبز. فرم در Chromium (هارنسِ موقتِ vite، پاک شد) با یک `GET /api/inspection/items?token=SECRET` واقعی ⇒
   سطرِ «شبکه 1: GET /api/inspection/items → 401 · 8ms»، `SECRET` در صفحه نیست، بی‌خطای صفحه. production: `prod_check` بی‌یافته (ورودِ ناظر ۲۰۰، ذخیره‌ساز ماندگار)، `deploys.py` کدِ ۰، live = main = `21ad355` پیش از این ارسال.
 > **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-10 · تست‌ها، build، Chromium (هارنس)، prod_check و deploys.py اجرا شد
+
+## 2026-12-14 — ناظرِ خودکار: ورودِ ناظر دوباره ۴۰۱؛ محصول سبز
+- **[FINDING]** `whoami` کدِ ۳: ۴۰۱ «رمزِ ناظر نادرست است» با `SUPERVISOR_PASSWORD` ِ محیطِ روتین (نگاشته به `LANG_SUPERVISOR_PASSWORD`؛ ۴۳ نویسه، بی‌فاصله/نقل‌قول/خطِ نو).
+  دورِ 2026-12-10 با همین مسیر موفق بود ⇒ مقدار در Render یا محیطِ روتین عوض شده. OPEN_ITEMS ۱۰ بازگشایی شد؛ HANDBOOK §۹ سطرِ ۹ به‌روز شد.
+- **[DECISION]** فقط یک تلاشِ ورود و خواندن از Render API **نه** (دستورِ صریحِ مالک در پرامپتِ روتین: رمز فقط از محیط). ردشده‌ها: (الف) تلاش‌های مکرر — بی‌فایده و
+  ممکن است rate limit ِ ورود را بسوزاند؛ (ب) خواندنِ رمز از Render API — خلافِ دستورِ مالک.
+- **[VERIFY]** node ۱۹۲، pytest ۱۱+۶۹، vitest ۲۳۸، build سبز؛ ۸ صفحه در Chromium ِ محلی بی‌خطای کنسول؛ production: health/SPA ۲۰۰ با هدرهای امنیتی، مسیرهای محافظت‌شده ناشناس/جعلی ۴۰۱،
+  `deploys.py` کدِ ۰، live = main = `68581fd`.
+- **[BLOCKED]** برگه‌ها (از جمله برگهٔ ۳ ِ `partial`) تا هم‌خوان‌شدنِ رمز (کارِ مالک).
+> **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-14 · تست‌ها، build، Chromium محلی، GETهای production و deploys.py اجرا شد

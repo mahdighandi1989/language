@@ -139,3 +139,14 @@
 - production: `prod_check` بی‌یافته (health/SPA ۲۰۰، ناشناس ۴۰۱، توکنِ جعلی ۴۰۱، ورودِ ناظر ۲۰۰)، `deploys.py` کدِ ۰، live = main = `21ad355` پیش از ارسال. ورودِ گوگل/Live سنجیده نشد (OPEN_ITEMS ۶).
 - روند: تست‌ها ۵۰۵ ⇒ ۵۱۰.
 > **امضا:** `ناظرِ خودکار (Claude Code routine)`
+
+## 2026-12-14 02:2x UTC — دورِ کامل (روتین)
+- وضعیت: **زرد** — محصول سالم؛ ناظر **وارد کارتابل نشد**: `whoami` کدِ ۳، ۴۰۱ «رمزِ ناظر نادرست است» (رمز از `SUPERVISOR_PASSWORD` ِ محیطِ روتین، نگاشته به
+  `LANG_SUPERVISOR_PASSWORD`؛ مقدار خوش‌شکل). دورِ قبل (۱۲-۱۰) کار کرده بود ⇒ رمز احتمالاً در یکی از دو طرف عوض شده. OPEN_ITEMS ۱۰ بازگشایی شد. اعلانِ فوری فرستاده شد.
+- برگه‌ها: **دیده نشد** (نه «صفِ خالی»). فقط یک تلاشِ ورود؛ `file`/`pull`/`urgent`/`answer`/`round` و `prod_check` (که خودش وارد می‌شود) اجرا نشد ⇒ «سرزدن» ثبت نشد. برگهٔ ۳ (`partial`) منتظر می‌ماند.
+- اجرا: node ‏۱۹۲ ✓، backend pytest ‏۱۱ ✓، root pytest ‏۶۹ ✓، vitest ‏۲۳۸ ✓، build ✓ (فقط هشدارِ اندازهٔ chunk).
+- Chromium محلی: dashboard، lessons، settings، inspection، planner، quiz، stats، journal بی‌خطای کنسول؛ stats (مرکزِ پیشرفت) با چشم دیده شد (RTL سالم، دادهٔ خالی).
+- production (دستی، فقط GET): health ‏۲۰۰، SPA ‏۲۰۰ با CSP/HSTS/X-Frame، `/api/inspection/items|rounds` بی‌توکن ۴۰۱، `/api/gemini/status` با توکنِ جعلی ۴۰۱، `/api/list-models` ناشناس ۴۰۱؛
+  `deploys.py` کدِ ۰، live = main = `68581fd` پیش از این ارسال. ماندگاریِ ذخیره‌ساز، پشتِ ورودِ ناظر و ورودِ گوگل/Live سنجیده نشد (OPEN_ITEMS ۶).
+- روند: تست‌ها ۵۱۰ (بی‌تغییر)؛ کدی تغییر نکرد.
+> **امضا:** `ناظرِ خودکار (Claude Code routine)`
