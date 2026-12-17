@@ -936,3 +936,12 @@
   `deploys.py` کدِ ۰، live = main = `68581fd`.
 - **[BLOCKED]** برگه‌ها (از جمله برگهٔ ۳ ِ `partial`) تا هم‌خوان‌شدنِ رمز (کارِ مالک).
 > **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-14 · تست‌ها، build، Chromium محلی، GETهای production و deploys.py اجرا شد
+
+## 2026-12-17 — ناظرِ خودکار: ورودِ ناظر باز هم ۴۰۱؛ محصول سبز
+- **[FINDING]** `whoami` کدِ ۳: ۴۰۱ «رمزِ ناظر نادرست است» با `SUPERVISOR_PASSWORD` ِ محیطِ روتین (نگاشته به `LANG_SUPERVISOR_PASSWORD`). دومین دورِ پیاپی پس از بازگشاییِ
+  OPEN_ITEMS ۱۰ (2026-12-14)؛ سطرِ OPEN_ITEMS ۱۰ و HANDBOOK §۹ سطرِ ۹ به‌روز شد.
+- **[DECISION]** مانندِ دورِ قبل: یک تلاشِ ورود، بی‌خواندن از Render API (دستورِ صریحِ مالک). ردشده‌ها: تلاش‌های مکرر (rate limit ِ ورود)، خواندنِ رمز از Render API (خلافِ دستور).
+- **[VERIFY]** node ۱۹۲، pytest ۱۱+۶۹، vitest ۲۳۸، build سبز؛ ۸ صفحه در Chromium ِ محلی بی‌خطای کنسول؛ production: health/SPA ۲۰۰ با هدرهای امنیتی، مسیرهای محافظت‌شده ناشناس/جعلی ۴۰۱،
+  `deploys.py` کدِ ۰، live = main = `b9c6ff6`.
+- **[BLOCKED]** برگه‌ها (از جمله برگهٔ ۳ ِ `partial`) تا هم‌خوان‌شدنِ رمز (کارِ مالک).
+> **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-17 · تست‌ها، build، Chromium محلی، GETهای production و deploys.py اجرا شد
