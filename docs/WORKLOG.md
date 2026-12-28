@@ -964,3 +964,15 @@
   `deploys.py` کدِ ۰، live = main = `4c5ed05`.
 - **[BLOCKED]** برگه‌ها (از جمله برگهٔ ۳ ِ `partial`) تا هم‌خوان‌شدنِ رمز (کارِ مالک).
 > **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-24 · تست‌ها، build، Chromium محلی، GETهای production و deploys.py اجرا شد
+
+## 2026-12-28 — ناظرِ خودکار: ورودِ ناظر باز هم ۴۰۱؛ منوی کناری آیتمِ صفحهٔ باز را در همهٔ صفحه‌ها نشان می‌دهد
+- **[FINDING]** `whoami` کدِ ۳: ۴۰۱ «رمزِ ناظر نادرست است» با `SUPERVISOR_PASSWORD` ِ محیطِ روتین (نگاشته به `LANG_SUPERVISOR_PASSWORD`). پنجمین دورِ پیاپی پس از بازگشاییِ
+  OPEN_ITEMS ۱۰ (2026-12-14)؛ سطرِ OPEN_ITEMS ۱۰ و HANDBOOK §۹ سطرِ ۹ به‌روز شد.
+- **[FINDING]** (P3، از عکس‌های Chromium) در `#/settings`، `#/stats` و — از خواندنِ کد — صفحهٔ یک درس (`lesson`) هیچ آیتمی از منوی کناری روشن نبود: دکمهٔ تنظیمات اصلاً حالتِ فعال نداشت و `lesson`/`stats` آیتمِ خودشان را ندارند.
+- **[CHANGE]** `frontend/src/components/App.jsx`: نگاشتِ `NAV_PARENT` (`lesson` ⇒ `lessons`، `stats` ⇒ `planner`)، حالتِ فعالِ دکمهٔ تنظیمات، و `aria-current="page"` روی آیتمِ فعال؛ `Sidebar` برای تست export شد. دو تست در `App.test.jsx`.
+- **[DECISION]** نمای `stats` دست نخورد (نشانیِ قدیمی که همان مرکزِ پیشرفت را نشان می‌دهد). ردشده‌ها: حذف یا redirect ِ `stats` (قاعدهٔ «هیچ قابلیتی حذف نمی‌شود»)؛ آیتمِ منوی جدا برایش (تکراری).
+- **[DECISION]** رمز از Render API خوانده نشد (دستورِ صریحِ مالک). ورود دو بار آزموده شد: `whoami` و یک بار داخلِ `prod_check`؛ تلاشِ مکرر رد شد (rate limit ِ ورود).
+- **[VERIFY]** پیش از تغییر: node ۱۹۲، pytest ۱۱+۶۹، vitest ۲۳۸، build سبز؛ با تغییر vitest ۲۴۰ و کلِ گیت دوباره در `ship.sh`. ۸ صفحه در Chromium ِ محلی بی‌خطای کنسول؛ `#/stats` و `#/settings` پس از تغییر دوباره عکس گرفته و دیده شد (صفحهٔ درس فقط با تست).
+  production: `prod_check` تنها یافته‌اش ورودِ ناظر؛ مسیرهای محافظت‌شده ناشناس/جعلی ۴۰۱؛ `deploys.py` کدِ ۰، live = main = `6363fac` پیش از این ارسال.
+- **[BLOCKED]** برگه‌ها (از جمله برگهٔ ۳ ِ `partial`) تا هم‌خوان‌شدنِ رمز (کارِ مالک).
+> **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-28 · تست‌ها، build، Chromium محلی، prod_check و deploys.py اجرا شد

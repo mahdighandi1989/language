@@ -21,7 +21,7 @@ vi.mock('firebase/firestore', () => ({
   setDoc: vi.fn(() => Promise.resolve()),
 }));
 
-import { getPrompt, MarkdownRenderer } from './App.jsx';
+import { getPrompt, MarkdownRenderer, Sidebar } from './App.jsx';
 
 describe('getPrompt', () => {
   it('prefers a custom prompt when present', () => {
@@ -60,5 +60,26 @@ describe('MarkdownRenderer', () => {
     expect(screen.getByText('second section')).toBeInTheDocument();
     // Two top-level section wrappers (one per --- chunk).
     expect(container.querySelectorAll('.prose > div').length).toBe(2);
+  });
+});
+
+describe('Sidebar active entry', () => {
+  const current = (activeView) => {
+    const { container, unmount } = render(
+      <Sidebar activeView={activeView} accessRecord={{ role: 'admin', status: 'approved' }} navigateTo={() => {}} />,
+    );
+    const labels = [...container.querySelectorAll('[aria-current="page"]')].map((b) => b.textContent);
+    unmount();
+    return labels;
+  };
+
+  it('marks exactly the entry of the open view', () => {
+    expect(current('quiz')).toEqual(['مرکز آزمون']);
+    expect(current('settings')).toEqual(['تنظیمات و شخصی‌سازی']);
+  });
+
+  it('marks the parent entry for views without their own entry', () => {
+    expect(current('stats')).toEqual(['مرکز پیشرفت']);
+    expect(current('lesson')).toEqual(['لیست دروس']);
   });
 });

@@ -1427,17 +1427,21 @@ export default function App() {
 
 // --- Components ---
 
-function Sidebar({ themeState, setThemeState, navigateTo, activeView, exportData, importData, onSearchClick, accessRecord, onSignOut, userEmail, showInspection = false }) {
+// Views without a menu entry of their own light up the entry they belong to.
+const NAV_PARENT = { lesson: 'lessons', stats: 'planner' };
+
+export function Sidebar({ themeState, setThemeState, navigateTo, activeView, exportData, importData, onSearchClick, accessRecord, onSignOut, userEmail, showInspection = false }) {
     const fileInputRef = useRef(null);
     const [mobileOpen, setMobileOpen] = useState(false);
     const handleImportClick = () => fileInputRef.current.click();
     const isAdmin = accessRecord?.role === 'admin';
+    const activeNav = NAV_PARENT[activeView] || activeView;
     // Only render a nav entry the user is actually allowed to open.
     const NavLink = ({ view, icon: Icon, label }) => {
         if (!canAccess(accessRecord, view)) return null;
         return (
             <li>
-                <button onClick={() => { navigateTo(view); setMobileOpen(false); }} className={`w-full flex items-center gap-3 py-3 px-4 rounded-lg text-right transition-colors duration-200 text-slate-300 hover:bg-slate-700 hover:text-white ${activeView === view ? 'bg-slate-900 text-white font-bold' : ''}`}>
+                <button onClick={() => { navigateTo(view); setMobileOpen(false); }} aria-current={activeNav === view ? 'page' : undefined} className={`w-full flex items-center gap-3 py-3 px-4 rounded-lg text-right transition-colors duration-200 text-slate-300 hover:bg-slate-700 hover:text-white ${activeNav === view ? 'bg-slate-900 text-white font-bold' : ''}`}>
                     <Icon size={22} /><span>{label}</span>
                 </button>
             </li>
@@ -1485,7 +1489,7 @@ function Sidebar({ themeState, setThemeState, navigateTo, activeView, exportData
             </ul>
             <div className="space-y-2 pt-4 border-t border-slate-700">
                 {canAccess(accessRecord, 'settings') && (
-                    <button onClick={() => { navigateTo('settings'); setMobileOpen(false); }} className="w-full flex items-center gap-3 py-2 px-4 rounded-lg text-right transition-colors text-slate-400 hover:bg-slate-700 hover:text-white"><Settings size={20} /><span>تنظیمات و شخصی‌سازی</span></button>
+                    <button onClick={() => { navigateTo('settings'); setMobileOpen(false); }} aria-current={activeNav === 'settings' ? 'page' : undefined} className={`w-full flex items-center gap-3 py-2 px-4 rounded-lg text-right transition-colors hover:bg-slate-700 hover:text-white ${activeNav === 'settings' ? 'bg-slate-900 text-white font-bold' : 'text-slate-400'}`}><Settings size={20} /><span>تنظیمات و شخصی‌سازی</span></button>
                 )}
                 <button onClick={() => setThemeState(setTheme(themeState === 'dark' ? 'light' : 'dark'))} className="w-full flex items-center gap-3 py-2 px-4 rounded-lg text-right transition-colors text-slate-400 hover:bg-slate-700 hover:text-white"><span className="w-5 text-center">{themeState === 'dark' ? '☀️' : '🌙'}</span><span>{themeState === 'dark' ? 'حالتِ روشن' : 'حالتِ تیره'}</span></button>
                 <button onClick={exportData} className="w-full flex items-center gap-3 py-2 px-4 rounded-lg text-right transition-colors text-slate-400 hover:bg-slate-700 hover:text-white"><Download size={20} /><span>خروجی (JSON)</span></button>
