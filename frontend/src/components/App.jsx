@@ -1941,7 +1941,7 @@ function SettingsPage({ data, setData, setModalConfig, removePronunciationCorrec
             <h2 className="text-4xl font-bold text-slate-800">تنظیمات</h2>
 
             {/* Tab Navigation */}
-            <div className="flex gap-2 border-b pb-2">
+            <div className="flex flex-wrap gap-2 border-b pb-2">
                 {tabs.map(tab => (
                     <button
                         key={tab.id}
@@ -3012,7 +3012,7 @@ function Dashboard({ stats, navigateTo, lessons, addLesson, addJournalEntry, kno
           <Card title="شروع کنید">
             <h3 className="text-lg font-bold mb-4 text-slate-700">ایجاد درس جدید</h3>
             <div className="flex gap-2">
-              <input type="text" value={newLessonTitle} onChange={(e) => setNewLessonTitle(e.target.value)} placeholder="مثال: مکالمه در رستوران" className="flex-1 p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" />
+              <input type="text" value={newLessonTitle} onChange={(e) => setNewLessonTitle(e.target.value)} placeholder="مثال: مکالمه در رستوران" className="flex-1 min-w-0 p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" />
               <button onClick={handleAddLesson} className="bg-teal-500 text-white px-5 py-3 rounded-xl hover:bg-teal-600 flex items-center gap-2 font-bold transition-transform hover:scale-105 flex-shrink-0 whitespace-nowrap"><Plus size={20} /> ایجاد</button>
             </div>
             <h3 className="text-lg font-bold mt-8 mb-4 text-slate-700">آخرین دروس</h3>
@@ -3099,7 +3099,7 @@ function LessonList({ lessons, navigateTo, deleteLesson, editLesson, addLesson, 
                                 onChange={(e) => setNewLessonTitle(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && handleAddLesson()}
                                 placeholder="مثال: مکالمه در رستوران..."
-                                className="flex-1 p-3 rounded-lg bg-white text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-white focus:outline-none"
+                                className="flex-1 min-w-0 p-3 rounded-lg bg-white text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-white focus:outline-none"
                                 autoFocus
                             />
                             <button
@@ -4397,7 +4397,7 @@ ${lessonContent.slice(0, 8000)}${glossaryBlock}`;
                 {/* Question Types */}
                 <div>
                     <label className="font-bold text-slate-700 block mb-3">📝 انواع سوالات:</label>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                         {Object.entries(questionTypeLabels).map(([key, { label, icon }]) => (
                             <label
                                 key={key}
@@ -4723,9 +4723,9 @@ ${lessonInfo}
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-3xl font-bold text-slate-800">🚀 مرکز پیشرفت</h2>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                     {tabs.map(tab => (
                         <button
                             key={tab.id}
